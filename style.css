@@ -1,0 +1,120 @@
+* {
+  margin: 0; /* Remove margens padrão de todos os elementos */
+  padding: 0; /* Remove espaçamentos internos padrão */
+  box-sizing: border-box; /* Inclui bordas e padding no tamanho total do elemento */
+  font-family: Arial, Helvetica, sans-serif; /* Define fonte padrão da página */
+}
+
+body, html {
+  width: 100%; /* Ocupa 100% da largura da janela */
+  height: 100%; /* Ocupa 100% da altura da janela */
+  background-color: black; /* Fundo preto */
+  display: flex; /* Usa flexbox para layout */
+  justify-content: center; /* Centraliza horizontalmente */
+  align-items: center; /* Centraliza verticalmente */
+  flex-direction: column; /* Organiza elementos em coluna */
+}
+
+body.aparecerCont {
+  cursor: crosshair; /* Muda o cursor para mira quando a classe aparecerCont está no body */
+}
+
+main {
+  text-align: center; /* Centraliza texto */
+  background-color: #1e1e1e; /* Fundo cinza escuro para a área principal */
+  padding: 30px; /* Espaçamento interno */
+  border-radius: 20px; /* Bordas arredondadas */
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2); /* Sombra ao redor */
+}
+
+main h1 {
+  color: white; /* Cor do título */
+  margin-bottom: 20px; /* Espaço abaixo do título */
+}
+
+main.removerMain {
+  display: none; /* Esconde o main quando a classe removerMain é adicionada */
+}
+
+#comecar {
+  background-color: white; /* Cor do fundo do botão começar */
+  color: black; /* Cor do botão */
+  padding: 12px 24px; /* Espaçamento interno no botão */
+  border: none; /* Remove borda padrão */
+  border-radius: 30px; /* Bordas arredondadas do botão */
+  font-size: 16px; /* Tamanho da fonte */
+  cursor: pointer; /* Cursor de mãozinha no hover */
+  box-shadow: 2px 2px 5px #00000090; /* Sombra leve no botão */
+}
+
+#comecar:hover {
+  background-color: #eee; /* Cor de fundo muda ao passar o mouse */
+}
+
+#alvo {
+  display: none; /* Alvo escondido por padrão */
+}
+
+#alvo.aparecerAlvo {
+  display: block; /* Exibe o alvo quando a classe aparecerAlvo é adicionada */
+  width: 60px; /* Largura do alvo */
+  height: 60px; /* Altura do alvo */ 
+  background-color: rgb(241, 10, 10); /* Cor do alvo */
+  border-radius: 50%; /* Deixa o alvo circular */
+  border: 2px solid rgb(241, 10, 10); /* Borda ao redor do alvo */
+  position: absolute; /* Permite posicionamento livre na tela */
+  cursor: crosshair; /* Cursor de mira ao passar no alvo */
+  animation: alvoDiminuindo ease 5s; /* Animação que reduz o alvo em 5 segundos */
+  transition: ease 0.2s; /* Transição suave para outras mudanças */
+}
+
+#cont, #contErros {
+  display: none; /* Esconde os contadores de acertos e erros por padrão */
+  color: white; /* Cor do texto */
+  font-size: 30px; /* Tamanho da fonte */
+  margin-top: 20px; /* Espaço acima dos contadores */
+}
+
+#cont.aparecerCont,
+#contErros.aparecerCont {
+  display: block; /* Mostra os contadores quando a classe aparecerCont é adicionada */
+}
+
+#scoreboard {
+  position: fixed; /* Fixa o placar na tela */
+  top: 10px; /* Distância do topo da tela */
+  left: 50%; /* Centraliza horizontalmente */ 
+  transform: translateX(-50%); /* Ajusta para centralização */
+  display: flex; /* Layout flexível para os elementos dentro */
+  gap: 40px; /* Espaço entre acertos e erros */
+  z-index: 1000; /* Garante que fique na frente de outros elementos */ 
+}
+
+#scoreboard > div {
+  display: none; /* Esconde os elementos dentro do placar por padrão */
+  color: white; /* Cor branca do texto */
+  font-size: 30px; /* Tamanho da fonte */
+}
+
+#scoreboard > .aparecerCont {
+  display: block; /* Mostra o elemento quando a classe aparecerCont é adicionada */
+}
+
+
+@keyframes alvoDiminuindo {
+  from {
+    width: 60px; /* Começa com largura 60px */
+    height: 60px; /* Começa com altura 60px */
+  }
+  to {
+    width: 0px; /* Termina com largura zero (desaparece) */
+    height: 0px; /* Termina com altura zero */
+  }
+}
+
+@media (max-width: 340px) {
+  #cont.aparecerCont,
+  #contErros.aparecerCont {
+    font-size: 20px; /* Reduz o tamanho da fonte em telas pequenas */
+  }
+}
